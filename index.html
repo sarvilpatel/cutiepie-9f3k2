@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Cutiepie 💖</title>
+  <style>
+    body{
+      margin:0; height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, #ffd6e8, #e6f0ff);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:#222;
+      overflow:hidden;
+    }
+
+    /* floating hearts layer */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      bottom:-40px;
+      font-size:22px;
+      opacity:0.85;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+    }
+    @keyframes floatUp{
+      0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+      10%  { opacity:0.9; }
+      100% { transform: translateY(-120vh) translateX(40px) rotate(18deg); opacity:0; }
+    }
+
+    .card{
+      width:min(560px, 92vw);
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(10px);
+      border-radius: 26px;
+      padding: 30px;
+      text-align:center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      position:relative;
+      z-index:1;
+    }
+    h1{ margin:0 0 10px; font-size:28px; }
+    p{ font-size:17px; line-height:1.6; margin:14px 0; }
+    .tiny{ font-size:13px; opacity:0.75; margin-top:10px; }
+
+    button{
+      margin-top:20px;
+      border:0;
+      padding:12px 22px;
+      border-radius:999px;
+      background:#ff5fa2;
+      color:white;
+      font-weight:800;
+      font-size:15px;
+      cursor:pointer;
+      box-shadow: 0 10px 25px rgba(255,95,162,0.35);
+      transition: transform .12s ease;
+    }
+    button:active{ transform: scale(0.98); }
+    .hidden{ display:none; }
+
+    .badge{
+      display:inline-block;
+      background: rgba(255,95,162,0.12);
+      border: 1px solid rgba(255,95,162,0.25);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:13px;
+      margin-top:8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card">
+    <!-- SCREEN 1 -->
+    <div id="s1">
+      <h1>Hi Cutiepie 💗</h1>
+      <p>
+        I made this little page just for you 🥺💞<br>
+        Tap through it, okay? ❤️
+      </p>
+      <button onclick="next(1)">Tap here 💕</button>
+      <div class="tiny">Warning: contains extra love + hugs 🫂</div>
+    </div>
+
+    <!-- SCREEN 2 -->
+    <div id="s2" class="hidden">
+      <h1>I’m so proud of you 💖</h1>
+      <p>
+        You’ve been handling so much… and you’re still trying.<br>
+        That’s not small. That’s strong. 💪💗
+      </p>
+      <button onclick="next(2)">Next 💓</button>
+      <div class="badge">Proud boyfriend moment ✅💞</div>
+    </div>
+
+    <!-- SCREEN 3 -->
+    <div id="s3" class="hidden">
+      <h1>You deserve peace 🫶💝</h1>
+      <p>
+        I know your living situation has been heavy.<br>
+        I’m sorry you’ve had to deal with that. 💗
+        <br><br>
+        But you don’t have to stay in a place that hurts you.<br>
+        I’m with you. Always. ❤️
+      </p>
+      <button onclick="next(3)">Keep going 💗</button>
+    </div>
+
+    <!-- SCREEN 4 -->
+    <div id="s4" class="hidden">
+      <h1>So here’s my plan 💞</h1>
+      <p>
+        Come move in with me 🏡💗<br>
+        I want you safe, calm, and happy.
+        <br><br>
+        You’ll have your space, your comfort, your peace —<br>
+        and me… right next to you. 🫂❤️
+      </p>
+      <button onclick="next(4)">One more 🥺💖</button>
+    </div>
+
+    <!-- SCREEN 5 -->
+    <div id="s5" class="hidden">
+      <h1>My promise to you 💍💗</h1>
+      <p>
+        I choose you, Cutiepie. 💞<br>
+        I’m staying. I’m not going anywhere. ❤️
+        <br><br>
+        Good days: I’ll celebrate you 🎉💗<br>
+        Hard days: I’ll hold you 🫂💖
+        <br><br>
+        Will you let me be your safe place? 💕
+      </p>
+      <button onclick="yes()">Yes 💖</button>
+    </div>
+
+    <!-- FINAL -->
+    <div id="s6" class="hidden">
+      <h1>Deal sealed 💖🏡</h1>
+      <p>
+        You’re not alone anymore, Cutiepie. 💞<br>
+        We’re doing life together — calmly, safely, happily. ❤️
+        <br><br>
+        Come here… big hug loading 🫂💗
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function next(n){
+      document.getElementById("s"+n).classList.add("hidden");
+      document.getElementById("s"+(n+1)).classList.remove("hidden");
+    }
+    function yes(){
+      document.getElementById("s5").classList.add("hidden");
+      document.getElementById("s6").classList.remove("hidden");
+    }
+
+    // floating hearts generator
+    const heartsWrap = document.getElementById("hearts");
+    const heartChars = ["💗","💖","💞","💕","❤️","💘","🫶"];
+
+    function spawnHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+
+      const left = Math.random() * 100;
+      const duration = 6 + Math.random() * 6; // 6–12s
+      const size = 16 + Math.random() * 18;   // 16–34px
+      const drift = (Math.random() * 60) - 30;
+
+      h.style.left = left + "vw";
+      h.style.fontSize = size + "px";
+      h.style.animationDuration = duration + "s";
+      h.style.transform = `translateX(${drift}px)`;
+
+      heartsWrap.appendChild(h);
+      setTimeout(() => h.remove(), duration * 1000);
+    }
+
+    setInterval(spawnHeart, 350);
+    for(let i=0;i<12;i++) setTimeout(spawnHeart, i*120);
+  </script>
+
+</body>
+</html>
